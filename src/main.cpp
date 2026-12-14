@@ -13,8 +13,8 @@
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 // motor groups
-pros::MotorGroup leftMotors({-2, 4, -6}, pros::MotorGearset::blue);
-pros::MotorGroup rightMotors({3, 5, -7}, pros::MotorGearset::blue);
+pros::MotorGroup leftMotors({-2, 3, -4}, pros::MotorGearset::blue);
+pros::MotorGroup rightMotors({11, -12, 13}, pros::MotorGearset::blue);
 
 // collectors
 // pros::Motor FirstCollector(16, pros::MotorGearset::blue);   // front bottom collector
@@ -25,7 +25,8 @@ pros::MotorGroup rightMotors({3, 5, -7}, pros::MotorGearset::blue);
 pros::Imu imu(10);
 
 // pneumatics
-// pros::adi::Pneumatics wing('E', false);
+pros::adi::Pneumatics gearShift('H', false);
+// pros::adi::Pneumatics wing('E', false);5j
 // pros::adi::Pneumatics feeder('G', false);
 // pros::adi::Pneumatics stopper('H', false);
 
@@ -72,6 +73,9 @@ lemlib::Chassis chassis(drivetrain, linearController, angularController, sensors
 
 // -------------------- QUICK CONFIGURATION -------------------- //
 constexpr int side = 1; // 1 = right, -1 = left
+
+// -------------------- VARIABLE DEFS -------------------- //
+
 
 // -------------------- PROS Callbacks -------------------- //
 /* Init code upon program being run */
@@ -131,6 +135,8 @@ void opcontrol() {
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)) {
             driveDirection = !driveDirection;
             modifier = driveDirection ? 1 : -1;
+        } else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+            gearShift.toggle();
         }
 
         pros::delay(25);
