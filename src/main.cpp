@@ -13,8 +13,8 @@
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 // drivetrain motor groups
-pros::MotorGroup leftMotors({-2, 3, -4}, pros::MotorGearset::blue);
-pros::MotorGroup rightMotors({11, -12, 13}, pros::MotorGearset::blue);
+pros::MotorGroup leftMotors({2, 3, -4}, pros::MotorGearset::blue);
+pros::MotorGroup rightMotors({-11, 12, -13}, pros::MotorGearset::blue);
 
 // systems
 pros::Motor intake(10, pros::MotorGearset::green); // 5.5w
@@ -74,6 +74,19 @@ constexpr int side = 1; // 1 = right, -1 = left
 // -------------------- VARIABLE DEFS -------------------- //
 
 
+// -------------------- FUNCTIONS -------------------- //
+void liftMoveMax(pros::Motor motor, int voltage, int currentThreshold = 2000) {
+    motor.move(voltage);
+    pros::delay(150); 
+    
+    while (motor.get_current_draw() < currentThreshold) {
+        pros::delay(10);
+    }
+    
+    motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    motor.brake();
+}
+
 // -------------------- PROS Callbacks -------------------- //
 /* Init code upon program being run */
 bool logDebug = false;
@@ -132,9 +145,20 @@ void opcontrol() {
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)) {
             driveDirection = !driveDirection;
             modifier = driveDirection ? 1 : -1;
-        } else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+        }
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
             gearShift.toggle();
         }
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+            intake.move(127);
+        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y)) {
+            intake.move(-127);
+        } else {
+            intake.move(0);
+        }
+        // if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
+
+        // }
 
         pros::delay(25);
     }
