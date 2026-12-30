@@ -25,10 +25,8 @@ pros::MotorGroup liftMotors({11, -12}, pros::MotorGearset::blue); // 11w,11w
 pros::Imu imu(10);
 
 // pneumatics
-pros::adi::Pneumatics gearShift('H', false);
-// pros::adi::Pneumatics wing('E', false);5j
-// pros::adi::Pneumatics feeder('G', false);
-// pros::adi::Pneumatics stopper('H', false);
+pros::adi::Pneumatics lShift('G', false);
+pros::adi::Pneumatics rShift('H', false);
 
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&leftMotors, &rightMotors, 12.5, lemlib::Omniwheel::NEW_275, 450, 2);
