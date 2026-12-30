@@ -12,14 +12,14 @@
 // controller
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-// motor groups
+// drivetrain motor groups
 pros::MotorGroup leftMotors({-2, 3, -4}, pros::MotorGearset::blue);
 pros::MotorGroup rightMotors({11, -12, 13}, pros::MotorGearset::blue);
 
-// collectors
-// pros::Motor FirstCollector(16, pros::MotorGearset::blue);   // front bottom collector
-// pros::Motor SecondCollector(12, pros::MotorGearset::blue);  // back collector
-// pros::Motor ThirdCollector(-11, pros::MotorGearset::blue);   // front top collector
+// systems
+pros::Motor intake(11, pros::MotorGearset::green);
+
+pros::MotorGroup liftMotors({11, -12}, pros::MotorGearset::blue);
 
 // sensors
 pros::Imu imu(10);
