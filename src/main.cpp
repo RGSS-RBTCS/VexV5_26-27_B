@@ -17,9 +17,9 @@ pros::MotorGroup leftMotors({-2, 3, -4}, pros::MotorGearset::blue);
 pros::MotorGroup rightMotors({11, -12, 13}, pros::MotorGearset::blue);
 
 // systems
-pros::Motor intake(11, pros::MotorGearset::green);
+pros::Motor intake(10, pros::MotorGearset::green); // 5.5w
 
-pros::MotorGroup liftMotors({11, -12}, pros::MotorGearset::blue);
+pros::MotorGroup liftMotors({11, -12}, pros::MotorGearset::blue); // 11w,11w
 
 // sensors
 pros::Imu imu(10);
