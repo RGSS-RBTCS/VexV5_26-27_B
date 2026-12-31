@@ -133,6 +133,10 @@ void initialize() {
     pros::lcd::initialize();
     chassis->calibrate();
 
+    // hold cascade lift
+    liftMotors.set_brake_mode_all(pros::MotorBrake::hold);
+    liftMotors.tare_position_all();
+
     // IMPORTANT: make tasks static so they don't get destroyed when initialize() returns
     static pros::Task screenTask([] {
         while (true) {
@@ -188,6 +192,7 @@ void opcontrol() {
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
             toggleGear();
         }
+
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
             intake.move(127);
         } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y)) {
@@ -195,9 +200,14 @@ void opcontrol() {
         } else {
             intake.move(0);
         }
-        // if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
 
-        // }
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+            liftMotors.move(127);
+        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+            liftMotors.move(-127); // TODO: limiters for when top is detected, with an override button
+        } else {
+            liftMotors.brake(); 
+        }
 
         pros::delay(25);
     }
