@@ -209,6 +209,13 @@ void opcontrol() {
             liftMotors.brake(); 
         }
 
+        // should be used only in defense and KOTH
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+            chassis->setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+        } else if (controller.get_digital_new_release(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+            chassis->setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+        } 
+
         pros::delay(25);
     }
 }
